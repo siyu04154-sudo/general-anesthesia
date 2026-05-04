@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>認識全身麻醉｜衛生福利部彰化醫院麻醉科</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:#1a1a1a;
+  --paper:#F5F1E8;
+  --paper-2:#EDE8DB;
+  --navy:#1B3A6B;
+  --navy-light:#2A5298;
+  --gold:#B8952A;
+  --gold-light:#D4AF50;
+  --teal:#0E6E6E;
+  --teal-light:#E6F4F4;
+  --red:#8B2525;
+  --red-light:#FAEAEA;
+  --green:#2A5C2A;
+  --green-light:#EAF3EA;
+  --border:#C8C0A8;
+  --shadow:rgba(27,58,107,0.12);
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at 10% 20%, rgba(184,149,42,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, rgba(27,58,107,0.06) 0%, transparent 50%);
+}
+
+.site-header{
+  background:var(--navy);
+  padding:16px 20px;
+  display:flex;align-items:center;gap:14px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,0.25);
+}
+.header-icon{
+  width:40px;height:40px;
+  background:rgba(255,255,255,0.12);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.header-icon svg{width:22px;height:22px}
+.header-text{flex:1}
+.header-title{font-size:15px;font-weight:700;color:#fff;font-family:'Noto Serif TC',serif}
+.header-sub{font-size:11px;color:rgba(255,255,255,0.6);margin-top:1px}
+.hospital-badge{
+  font-size:11px;color:var(--gold-light);
+  background:rgba(184,149,42,0.2);
+  border:1px solid rgba(184,149,42,0.4);
+  border-radius:99px;padding:4px 12px;font-weight:500;white-space:nowrap;
+}
+
+.container{max-width:700px;margin:0 auto;padding:28px 16px 72px}
+
+.hero{
+  background:var(--navy);
+  border-radius:16px;
+  padding:28px 28px 24px;
+  margin-bottom:28px;
+  position:relative;
+  overflow:hidden;
+  color:#fff;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:-40px;right:-40px;
+  width:200px;height:200px;
+  background:radial-gradient(circle, rgba(184,149,42,0.25) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-title{
+  font-size:24px;font-weight:700;
+  font-family:'Noto Serif TC',serif;
+  color:#fff;margin-bottom:12px;line-height:1.3;
+}
+.hero-desc{
+  font-size:13.5px;color:rgba(255,255,255,0.75);
+  line-height:1.8;max-width:500px;
+}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero-badge{
+  font-size:11px;padding:4px 12px;border-radius:99px;
+  background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);
+  border:1px solid rgba(255,255,255,0.2);
+}
+
+.section-label{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:14px;margin-top:28px;
+}
+.section-label-line{flex:1;height:1px;background:var(--border)}
+.section-label-text{
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);font-weight:700;
+  white-space:nowrap;
+}
+
+.key-facts{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  margin-bottom:28px;
+}
+.fact-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px 14px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.fact-card::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;
+  height:3px;background:var(--navy);
+}
+.fact-num{
+  font-size:28px;font-weight:700;
+  font-family:'Noto Serif TC',serif;
+  color:var(--navy);line-height:1;margin-bottom:6px;
+}
+.fact-num span{font-size:14px;font-weight:400}
+.fact-desc{font-size:11px;color:#666;line-height:1.5}
+
+.qa-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:28px;}
+.qa-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:box-shadow .2s, transform .2s;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.qa-card:hover{box-shadow:0 4px 20px var(--shadow);transform:translateY(-1px);}
+.qa-question{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:18px 20px;user-select:none;
+}
+.qa-q-badge{
+  width:28px;height:28px;min-width:28px;
+  background:var(--navy);color:#fff;
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;font-family:'Noto Serif TC',serif;
+  margin-top:1px;
+}
+.qa-q-text{flex:1;font-size:14.5px;font-weight:600;color:var(--navy);line-height:1.5;}
+.qa-toggle{
+  width:24px;height:24px;min-width:24px;
+  border-radius:50%;
+  background:var(--paper);
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s, transform .3s;
+  margin-top:2px;
+}
+.qa-toggle svg{width:12px;height:12px;stroke:var(--navy);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.qa-card.open .qa-toggle{background:var(--navy)}
+.qa-card.open .qa-toggle svg{stroke:#fff;transform:rotate(180deg)}
+.qa-answer{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1);}
+.qa-card.open .qa-answer{max-height:600px}
+.qa-answer-inner{
+  padding:14px 20px 18px;
+  border-top:1px solid var(--paper-2);
+}
+.qa-answer-text{font-size:13.5px;color:#444;line-height:1.85;}
+.qa-answer-text strong{color:var(--navy);font-weight:600}
+.qa-tip{
+  margin-top:10px;padding:10px 12px;
+  border-radius:8px;font-size:12.5px;line-height:1.7;
+}
+.tip-blue{background:var(--teal-light);color:var(--teal);border-left:3px solid var(--teal)}
+.tip-gold{background:#FBF5E6;color:#7A5C10;border-left:3px solid var(--gold)}
+.tip-red{background:var(--red-light);color:var(--red);border-left:3px solid var(--red)}
+.tip-green{background:var(--green-light);color:var(--green);border-left:3px solid var(--green)}
+
+.monitor-section{
+  background:#fff;border:1px solid var(--border);
+  border-radius:14px;padding:22px;margin-bottom:28px;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.monitor-title{
+  font-size:15px;font-weight:700;color:var(--navy);margin-bottom:16px;
+  font-family:'Noto Serif TC',serif;
+  display:flex;align-items:center;gap:8px;
+}
+.monitor-title svg{width:18px;height:18px;stroke:var(--navy);fill:none;stroke-width:2}
+.monitor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.monitor-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:12px 14px;background:var(--paper);
+  border-radius:10px;border:1px solid var(--border);
+}
+.monitor-dot{width:10px;height:10px;min-width:10px;border-radius:50%;margin-top:4px;}
+.monitor-item-title{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:2px}
+.monitor-item-desc{font-size:11.5px;color:#666;line-height:1.5}
+
+.awareness-box{
+  background:var(--red-light);border:1px solid rgba(139,37,37,.2);
+  border-radius:14px;padding:20px;margin-bottom:28px;
+}
+.awareness-title{
+  font-size:14px;font-weight:700;color:var(--red);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.awareness-title svg{width:18px;height:18px;stroke:var(--red);fill:none;stroke-width:2}
+.awareness-list{display:flex;flex-direction:column;gap:8px}
+.awareness-item{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:13px;color:#5a1a1a;line-height:1.6;
+}
+.awareness-item::before{content:'！';color:var(--red);font-weight:700;font-size:12px;margin-top:1px;min-width:16px;}
+
+.selfpay-section{
+  background:#fff;border:1px solid var(--border);
+  border-radius:14px;padding:22px;margin-bottom:28px;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.selfpay-title{
+  font-size:15px;font-weight:700;color:var(--navy);margin-bottom:6px;
+  font-family:'Noto Serif TC',serif;display:flex;align-items:center;gap:8px;
+}
+.selfpay-intro{font-size:12.5px;color:#666;line-height:1.7;margin-bottom:16px}
+.selfpay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp-card{border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--paper);}
+.sp-name{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.sp-price{font-size:11px;color:var(--gold);font-weight:600;margin-bottom:6px;}
+.sp-desc{font-size:11.5px;color:#555;line-height:1.6}
+
+.site-footer{
+  text-align:center;padding:20px 16px;
+  font-size:11px;color:#999;
+  border-top:1px solid var(--border);
+  margin-top:12px;line-height:1.8;
+}
+
+@media(max-width:520px){
+  .key-facts{grid-template-columns:1fr 1fr}
+  .monitor-grid{grid-template-columns:1fr}
+  .selfpay-grid{grid-template-columns:1fr}
+  .key-facts .fact-card:last-child{grid-column:span 2}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-icon">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
+      <path d="M12 7v5l3 3" stroke="rgba(255,255,255,0.9)" stroke-width="1.8" stroke-linecap:round"/>
+    </svg>
+  </div>
+  <div class="header-text">
+    <div class="header-title">認識全身麻醉</div>
+    <div class="header-sub">衛生福利部彰化醫院 麻醉科</div>
+  </div>
+  <span class="hospital-badge">主題二</span>
+</header>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-title">全身麻醉是什麼？<br>手術中會發生什麼？</div>
+    <div class="hero-desc">全身麻醉讓您在手術過程中「睡著」，完全感受不到疼痛。但這份「睡著」是由麻醉團隊精密調控的醫療狀態，與自然睡眠截然不同。以下的問答將帶您認識全身麻醉的原理、流程與安全機制。</div>
+    <div class="hero-badges">
+      <span class="hero-badge">點擊問題展開說明</span>
+      <span class="hero-badge">共 6 個常見問題</span>
+      <span class="hero-badge">手術前閱讀</span>
+    </div>
+  </div>
+
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <div class="section-label-text">全身麻醉重要數字</div>
+    <div class="section-label-line"></div>
+  </div>
+  <div class="key-facts">
+    <div class="fact-card">
+      <div class="fact-num">3<span>種</span></div>
+      <div class="fact-desc">麻醉核心作用：<br>止痛、鎮靜、肌鬆</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">24<span>hr</span></div>
+      <div class="fact-desc">麻醉藥完全代謝<br>所需大約時間</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">100<span>%</span></div>
+      <div class="fact-desc">全程由麻醉醫師<br>持續監測守護</div>
+    </div>
+  </div>
+
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <div class="section-label-text">常見問題 Q &amp; A</div>
+    <div class="section-label-line"></div>
+  </div>
+  <div class="qa-grid">
+
+    <div class="qa-card" onclick="toggleQA(this)">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q1</div>
+        <div class="qa-q-text">全身麻醉和「睡覺」有什麼不同？</div>
+        <div class="qa-toggle"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+      </div>
+      <div class="qa-answer">
+        <div class="qa-answer-inner">
+          <div class="qa-answer-text">
+            自然睡眠時，身體的保護反射仍在運作——疼痛、噪音都可能讓您醒來。<strong>全身麻醉則是一種由藥物精密誘導的意識抑制狀態</strong>，手術中您對任何刺激都不會有反應，也不會感覺疼痛。<br><br>
+            麻醉主要包含三個作用：<strong>止痛（鎮痛）</strong>、<strong>意識消失（鎮靜）</strong>、<strong>肌肉放鬆（肌鬆）</strong>，三者缺一不可，由麻醉醫師依您的狀況精細調整。
+          </div>
+          <div class="qa-tip tip-blue">麻醉期間您不會做夢、不會感覺到手術，也不會知道時間的流逝。多數人醒來感覺「才剛睡著」。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggleQA(this)">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q2</div>
+        <div class="qa-q-text">麻醉藥怎麼進入身體？手術中如何維持「睡著」？</div>
+        <div class="qa-toggle"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+      </div>
+      <div class="qa-answer">
+        <div class="qa-answer-inner">
+          <div class="qa-answer-text">
+            全身麻醉通常透過<strong>靜脈注射</strong>給予誘導藥物，讓您在幾秒到幾十秒內快速入睡。之後，麻醉醫師會透過<strong>吸入性麻醉氣體</strong>（由呼吸管路給予）或持續靜脈輸注，維持整個手術過程的麻醉深度。<br><br>
+            麻醉深度不是一成不變的——醫師會根據手術的刺激強弱、您的血壓心跳反應，隨時調整藥量，確保您既不會「太淺」醒來，也不會「太深」而恢復遲緩。
+          </div>
+          <div class="qa-tip tip-gold">麻醉深度監測（腦波監測）是自費選項之一，可協助麻醉醫師更客觀地調整到最適劑量。詳見頁末說明。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggleQA(this)">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q3</div>
+        <div class="qa-q-text">為什麼需要「插管」或放置呼吸管路？</div>
+        <div class="qa-toggle"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+      </div>
+      <div class="qa-answer">
+        <div class="qa-answer-inner">
+          <div class="qa-answer-text">
+            全身麻醉後，肌肉放鬆藥會讓呼吸肌暫時無力，身體無法自行有效呼吸。麻醉醫師需要<strong>建立人工呼吸道</strong>，確保氧氣能順利進入肺部。<br><br>
+            常見的方式有兩種：<br>
+            • <strong>氣管內管（插管）</strong>：適合較長時間、呼吸道風險較高的手術。<br>
+            • <strong>喉頭罩（LMA）</strong>：適合較短時間、低風險的手術，舒適度較高。<br><br>
+            手術結束、您開始自主呼吸後，醫師確認安全再移除管路。
+          </div>
+          <div class="qa-tip tip-blue">喉嚨痛或聲音沙啞，是插管後常見的暫時性不適，通常 1–2 天內會改善。請放心告知護理師。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggleQA(this)">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q4</div>
+        <div class="qa-q-text">手術中我會「突然醒來」嗎？這有多危險？</div>
+        <div class="qa-toggle"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+      </div>
+      <div class="qa-answer">
+        <div class="qa-answer-inner">
+          <div class="qa-answer-text">
+            「術中清醒」（Awareness）是極罕見的情況，發生率約千分之一到萬分之一，且多數患者只有短暫的感知，不一定伴隨疼痛。<br><br>
+            現代麻醉透過<strong>多種監測儀器</strong>持續評估麻醉深度，大幅降低此風險。<strong>遵守禁食規定、誠實告知病史</strong>是您可以幫忙降低麻醉風險最重要的事。
+          </div>
+          <div class="qa-tip tip-green">若術後您有任何「聽到聲音」或「感覺到什麼」的印象，請一定要告訴醫護人員，讓我們一起評估。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggleQA(this)">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q5</div>
+        <div class="qa-q-text">麻醉對大腦有傷害嗎？老年人特別需要擔心嗎？</div>
+        <div class="qa-toggle"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+      </div>
+      <div class="qa-answer">
+        <div class="qa-answer-inner">
+          <div class="qa-answer-text">
+            現代麻醉藥物在人體代謝後不會留下永久影響。但部分高齡患者在術後可能出現<strong>術後認知功能障礙（POCD）</strong>，表現為短暫的記憶力下降或注意力不集中，通常在數天到數週內恢復。<br><br>
+            高齡、本身有失智症傾向、手術時間長等因素會提高此風險。若您或家屬有相關疑慮，請在術前評估時向麻醉醫師說明。
+          </div>
+          <div class="qa-tip tip-gold">若家屬有注意到術後患者「記憶或行為明顯改變」，請儘早告知醫護人員，早期介入有幫助。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card" onclick="toggleQA(this)">
+      <div class="qa-question">
+        <div class="qa-q-badge">Q6</div>
+        <div class="qa-q-text">有沒有「不適合全身麻醉」的人？</div>
+        <div class="qa-toggle"><svg viewBox="0 0 12 12"><polyline points="2,4 6,8 10,4"/></svg></div>
+      </div>
+      <div class="qa-answer">
+        <div class="qa-answer-inner">
+          <div class="qa-answer-text">
+            絕大多數人都可以安全接受全身麻醉。麻醉醫師在術前評估時，會根據您的整體健康狀況、慢性病史、藥物使用等，選擇最適合您的麻醉方式。<br><br>
+            以下狀況請<strong>務必提前告知</strong>：<br>
+            • 心臟病、心律不整、高血壓未控制<br>
+            • 嚴重肺部疾病（慢性阻塞、氣喘發作期）<br>
+            • 肝腎功能異常<br>
+            • 有「惡性高體溫」家族病史<br>
+            • 已知對麻醉藥物過敏
+          </div>
+          <div class="qa-tip tip-red">「惡性高體溫」是一種罕見的遺傳性疾病，接觸特定麻醉氣體會引發危及生命的高燒。若家族中有相關病史，請在門診評估時一定要告知麻醉醫師。</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <div class="section-label-text">手術中的監測儀器</div>
+    <div class="section-label-line"></div>
+  </div>
+  <div class="monitor-section">
+    <div class="monitor-title">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      手術中，這些儀器全程守護您的安全
+    </div>
+    <div class="monitor-grid">
+      <div class="monitor-item">
+        <div class="monitor-dot" style="background:#1B3A6B"></div>
+        <div><div class="monitor-item-title">心電圖（ECG）</div><div class="monitor-item-desc">持續監測心跳節律是否規律，及時發現異常</div></div>
+      </div>
+      <div class="monitor-item">
+        <div class="monitor-dot" style="background:#0E6E6E"></div>
+        <div><div class="monitor-item-title">血壓計（NIBP）</div><div class="monitor-item-desc">定時量測，維持血壓在安全範圍</div></div>
+      </div>
+      <div class="monitor-item">
+        <div class="monitor-dot" style="background:#B8952A"></div>
+        <div><div class="monitor-item-title">血氧飽和度（SpO₂）</div><div class="monitor-item-desc">即時顯示血液含氧量，確保腦部氧氣充足</div></div>
+      </div>
+      <div class="monitor-item">
+        <div class="monitor-dot" style="background:#6B3A1B"></div>
+        <div><div class="monitor-item-title">呼氣末二氧化碳（EtCO₂）</div><div class="monitor-item-desc">監測呼吸管路是否通暢、呼吸頻率是否適當</div></div>
+      </div>
+      <div class="monitor-item">
+        <div class="monitor-dot" style="background:#8B2525"></div>
+        <div><div class="monitor-item-title">體溫監測</div><div class="monitor-item-desc">避免低體溫，必要時主動保暖</div></div>
+      </div>
+      <div class="monitor-item">
+        <div class="monitor-dot" style="background:#2A5C2A"></div>
+        <div><div class="monitor-item-title">麻醉深度監測（自費選項）</div><div class="monitor-item-desc">腦波分析，幫助更精準調整麻醉劑量</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <div class="section-label-text">請在術前主動告知的情況</div>
+    <div class="section-label-line"></div>
+  </div>
+  <div class="awareness-box">
+    <div class="awareness-title">
+      <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      以下情況請務必在術前告知麻醉醫師
+    </div>
+    <div class="awareness-list">
+      <div class="awareness-item">對任何藥物、食物或材料（如乳膠）有過敏反應</div>
+      <div class="awareness-item">家族中有「惡性高體溫」或麻醉嚴重不良事件病史</div>
+      <div class="awareness-item">過去曾有麻醉後嚴重不適，或術中清醒的經歷</div>
+      <div class="awareness-item">有睡眠呼吸中止症或鼾聲嚴重</div>
+      <div class="awareness-item">最近有使用「瘦瘦針/減重針」（GLP-1類藥物）</div>
+      <div class="awareness-item">最近感冒、發燒、咳嗽或其他急性症狀</div>
+    </div>
+  </div>
+
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <div class="section-label-text">術中麻醉建議自費選項（彰化醫院）</div>
+    <div class="section-label-line"></div>
+  </div>
+  <div class="selfpay-section">
+    <div class="selfpay-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      進階麻醉安全自費選項說明
+    </div>
+    <div class="selfpay-intro">以下為彰化醫院麻醉科提供的自費選項，目的是讓您在更適合手術的狀態下進行，加速恢復並降低術後併發症風險。是否選用請與醫護人員討論。</div>
+    <div class="selfpay-grid">
+      <div class="sp-card">
+        <div class="sp-name">麻醉深度監測</div>
+        <div class="sp-price">1,200 元</div>
+        <div class="sp-desc">利用腦波偵測大腦活性，精準調整麻醉至最適劑量，避免術中清醒或術後意識改變，並減少術後失智風險。</div>
+      </div>
+      <div class="sp-card">
+        <div class="sp-name">最適肌張力神經肌肉監測（OMT）</div>
+        <div class="sp-price">5,500 元</div>
+        <div class="sp-desc">引進歐日最新技術，術後可馬上恢復肌肉張力，降低術後呼吸道風險，避免因恢復不良造成再插管，加速麻醉恢復。</div>
+      </div>
+      <div class="sp-card">
+        <div class="sp-name">拋棄式溫毯被套</div>
+        <div class="sp-price">1,000 元</div>
+        <div class="sp-desc">手術全程使用熱空氣保暖，維持人體體溫恆溫，降低術中低體溫的風險，提高舒適度及麻醉安全性。</div>
+      </div>
+      <div class="sp-card">
+        <div class="sp-name">止吐藥（Aloxi）</div>
+        <div class="sp-price">450 元</div>
+        <div class="sp-desc">麻醉結束前靜脈給予，有效改善全身麻醉引起的噁心嘔吐副作用，讓術後恢復更舒適。</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="site-footer">
+  衛生福利部彰化醫院 麻醉科｜本衛教資料僅供參考，實際醫療指示請依醫護人員說明為準<br>
+  如有任何疑問，請於門診或住院時洽詢麻醉科醫護人員
+</footer>
+
+<script>
+function toggleQA(card){
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.qa-card').forEach(c=>c.classList.remove('open'));
+  if(!isOpen) card.classList.add('open');
+}
+</script>
+</body>
+</html>
